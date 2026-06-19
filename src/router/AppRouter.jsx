@@ -5,6 +5,7 @@ import { FullPageSpinner } from '../components/ui/LoadingSpinner';
 // Auth pages
 import Login from '../pages/auth/Login';
 import Registro from '../pages/auth/Registro';
+import SetupEscritorio from '../pages/auth/SetupEscritorio';
 
 // Contador pages
 import DashboardContador from '../pages/contador/Dashboard';
@@ -50,6 +51,7 @@ export default function AppRouter() {
         {/* Public */}
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Registro />} />
+        <Route path="/contador/setup" element={<SetupEscritorio />} />
 
         {/* Root redirect */}
         <Route path="/" element={<RedirecionarHome />} />

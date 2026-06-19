@@ -24,8 +24,12 @@ export default function Registro() {
     setLoading(true);
     try {
       await registrar(form.email, form.senha, form.nome, form.tipoPerfil);
-      toast.success('Conta criada! Verifique seu e-mail para confirmar.');
-      navigate('/login');
+      toast.success('Conta criada com sucesso!');
+      if (form.tipoPerfil === 'contador') {
+        navigate('/contador/setup');
+      } else {
+        navigate('/login');
+      }
     } catch (err) {
       toast.error(err.message ?? 'Erro ao criar conta.');
     } finally {
@@ -41,14 +45,18 @@ export default function Registro() {
       </div>
 
       <div className="w-full max-w-sm relative z-10">
-        <div className="flex flex-col items-center mb-10">
+        <div className="flex flex-col items-center mb-8">
           <img src="/logo-irbox.svg" alt="IRBox" className="h-12 mb-4" />
+          <div className="flex items-center gap-2 mb-3">
+            <div className="w-6 h-6 rounded-full bg-gold flex items-center justify-center text-bg-base text-xs font-bold">1</div>
+            <div className="w-12 h-px bg-border" />
+            <div className="w-6 h-6 rounded-full bg-border flex items-center justify-center text-text-muted text-xs">2</div>
+          </div>
           <h1 className="font-heading text-2xl font-bold text-text-primary">Criar conta</h1>
           <p className="text-sm text-text-secondary mt-1">Comece seu trial gratuito de 14 dias</p>
         </div>
 
         <div className="bg-bg-surface border border-border rounded-2xl p-8 shadow-2xl">
-          {/* Tipo de perfil */}
           <div className="mb-5">
             <label className="text-sm font-medium text-text-secondary block mb-2">Tipo de conta</label>
             <div className="grid grid-cols-2 gap-3">
@@ -106,9 +114,8 @@ export default function Registro() {
               onChange={set('senha')}
               required
             />
-
             <Button type="submit" loading={loading} className="w-full mt-2" size="lg">
-              Criar conta grátis
+              Criar conta grátis →
             </Button>
           </form>
         </div>
