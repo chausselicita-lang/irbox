@@ -41,28 +41,16 @@ export function AuthProvider({ children }) {
     return data;
   }
 
+  // Passa nome e tipo_perfil via metadata — o trigger no banco cria irbox_perfis e irbox_contadores
   async function registrar(email, senha, nome, tipoPerfil) {
-    const { data, error } = await supabase.auth.signUp({ email, password: senha });
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password: senha,
+      options: {
+        data: { nome, tipo_perfil: tipoPerfil },
+      },
+    });
     if (error) throw error;
-
-    if (data.user) {
-      const { error: perfilError } = await supabase.from('irbox_perfis').insert({
-        id: data.user.id,
-        nome,
-        email,
-        tipo_perfil: tipoPerfil,
-      });
-      if (perfilError) throw perfilError;
-
-      if (tipoPerfil === 'contador') {
-        const { error: contError } = await supabase.from('irbox_contadores').insert({
-          perfil_id: data.user.id,
-          nome_escritorio: `Escritório de ${nome}`,
-        });
-        if (contError) throw contError;
-      }
-    }
-
     return data;
   }
 
